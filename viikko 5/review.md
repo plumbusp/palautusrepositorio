@@ -1,0 +1,5 @@
+Unfortunately, Copilot did not work or output anything, so I used Claude Sonnet 5.5 to perform the same task. It walked through the repo and then reviewed my pull request text. The result is in tennis-pr-review.md.
+
+It was really hard to read the review. The AI was unnecessarily technical and confusing, and it messed some things up. It got the leaky encapsulation part wrong (I have it in TennisGame, which exposes the players, but the AI review said that Player itself is leaking). It pointed out some important parts, such as that I still have some magic numbers left, though I left them there deliberately. As for the pull request description, the changes it offered me:
+- In some parts, it used many more names of variables, methods and classes instead of clearly explaining what was done. Personally, that just loads my head with unnecessary information.
+- Overall, it made good suggestions that helped me deliver my ideas better. It improved the flow of my text and, surprisingly, shortened some sentences without removing the meaning. I incorporated some of Claude Sonnet's suggestions.
