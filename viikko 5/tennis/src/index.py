@@ -6,19 +6,19 @@ def main():
 
     print(game.get_score())
 
-    game.won_point("player1")
+    game.player_1.won_point()
     print(game.get_score())
 
-    game.won_point("player1")
+    game.player_1.won_point()
     print(game.get_score())
 
-    game.won_point("player2")
+    game.player_2.won_point()
     print(game.get_score())
 
-    game.won_point("player1")
+    game.player_1.won_point()
     print(game.get_score())
 
-    game.won_point("player1")
+    game.player_1.won_point()
     print(game.get_score())
 
 
