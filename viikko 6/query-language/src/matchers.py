@@ -27,7 +27,7 @@ class Or:
             return True
         else:
             False
-                
+
             
 
     
