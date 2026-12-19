@@ -27,6 +27,17 @@ Application starts
     Should Be Equal As Integers    ${result.rc}    0
 ```
 
+Install dependencies and run all Robot Framework tests:
+
+```bash
+uv sync
+uv run robot .\tests\
+```
+
+The suite tests both the command-line application and the Flask web interface.
+The web tests start the app on port 5001 and verify the Rock, Paper, and
+Scissors controls and score updates.
+
 Open `results/report.html` in a browser to view the test report. Robot output,
 including `results/`, is generated locally and should not be committed.
 

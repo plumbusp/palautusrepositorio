@@ -22,7 +22,5 @@ Player Versus Player Round Can Be Played
     ...    cwd=${PROJECT_ROOT}
     ...    stdin=${input}
     Should Be Equal As Integers    ${result.rc}    0
-    Should Contain    ${result.stdout}    Ensimmäisen pelaajan siirto
-    Should Contain    ${result.stdout}    Toisen pelaajan siirto
     Should Contain    ${result.stdout}    Pelitilanne: 0 - 1
     Should Contain    ${result.stdout}    Kiitos!

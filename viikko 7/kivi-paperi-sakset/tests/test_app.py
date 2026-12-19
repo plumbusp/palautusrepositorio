@@ -47,3 +47,5 @@ def test_ai_round_uses_existing_ai_and_score_logic(client):
     assert response.status_code == 200
     assert "Tietokone valitsi:" in page
     assert "Kierroksia: 1" in page
+
+
