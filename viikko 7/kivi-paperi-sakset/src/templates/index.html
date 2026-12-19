@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kivi-Paperi-Sakset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Kivi-Paperi-Sakset</h1>
+
+        {% if not game %}
+            <form method="post" action="{{ url_for('new_game') }}" class="card">
+                <label for="mode">Valitse pelimuoto</label>
+                <select id="mode" name="mode">
+                    <option value="tekoaly">Tekoälyä vastaan</option>
+                    <option value="parempi_tekoaly">Parannettua tekoälyä vastaan</option>
+                    <option value="kaksinpeli">Kaksi pelaajaa</option>
+                </select>
+                <button type="submit">Aloita peli</button>
+            </form>
+        {% else %}
+            <section class="card">
+                <h2>Pelitilanne</h2>
+                <p><strong>{{ game['tuomari'].ekan_pisteet }}</strong> - <strong>{{ game['tuomari'].tokan_pisteet }}</strong></p>
+                <p>Tasapelit: {{ game['tuomari'].tasapelit }}</p>
+                <p>Kierroksia: {{ game['rounds'] }}</p>
+
+                {% if game['computer_move'] %}
+                    <p>
+                        {% if game['mode'] == 'kaksinpeli' %}
+                            Toinen pelaaja valitsi:
+                        {% else %}
+                            Tietokone valitsi:
+                        {% endif %}
+                        {{ move_names[game['computer_move']] }}
+                    </p>
+                {% endif %}
+
+                {% if game['error'] %}
+                    <p class="error">{{ game['error'] }}</p>
+                {% endif %}
+            </section>
+
+            {% if not game['finished'] %}
+                <form method="post" action="{{ url_for('move') }}" class="card">
+                    {% if game['mode'] == 'kaksinpeli' %}
+                        <label for="first_move">Ensimmäisen pelaajan siirto</label>
+                        <select id="first_move" name="first_move" required>
+                            <option value="k">Kivi</option>
+                            <option value="p">Paperi</option>
+                            <option value="s">Sakset</option>
+                        </select>
+
+                        <label for="second_move">Toisen pelaajan siirto</label>
+                        <select id="second_move" name="second_move" required>
+                            <option value="k">Kivi</option>
+                            <option value="p">Paperi</option>
+                            <option value="s">Sakset</option>
+                        </select>
+                    {% else %}
+                        <label for="first_move">Valitse siirtosi</label>
+                        <select id="first_move" name="first_move" required>
+                            <option value="k">Kivi</option>
+                            <option value="p">Paperi</option>
+                            <option value="s">Sakset</option>
+                        </select>
+                    {% endif %}
+                    <button type="submit">Pelaa kierros</button>
+                </form>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('reset') }}">
+                <button type="submit" class="secondary">Palaa alkuun</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>
