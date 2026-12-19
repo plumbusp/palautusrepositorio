@@ -49,3 +49,32 @@ def test_ai_round_uses_existing_ai_and_score_logic(client):
     assert "Kierroksia: 1" in page
 
 
+@pytest.mark.parametrize(
+    ("first_move", "second_move", "winner"),
+    [
+        ("k", "s", "Ensimmäinen pelaaja voitti!"),
+        ("k", "p", "Toinen pelaaja voitti!"),
+    ],
+)
+def test_game_ends_when_either_player_reaches_five_wins(
+    client, first_move, second_move, winner
+):
+    client.post("/new", data={"mode": "kaksinpeli"})
+    for _ in range(5):
+        response = client.post(
+            "/move",
+            data={"first_move": first_move, "second_move": second_move},
+            follow_redirects=True,
+        )
+
+    page = response.get_data(as_text=True)
+    assert winner in page
+    assert "Kierroksia: 5" in page
+    assert "Pelaa kierros" not in page
+
+    response = client.post(
+        "/move",
+        data={"first_move": first_move, "second_move": second_move},
+        follow_redirects=True,
+    )
+    assert "Kierroksia: 5" in response.get_data(as_text=True)

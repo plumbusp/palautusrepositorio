@@ -37,6 +37,19 @@ Two Player Move Updates The Score
     Should Contain    ${response.text}    0</strong> - <strong>1
     Should Contain    ${response.text}    Kierroksia: 1
 
+Game Ends When A Player Wins Five Rounds
+    ${data}=    Create Dictionary    mode=kaksinpeli
+    POST On Session    web    /new    data=${data}
+    ${move}=    Create Dictionary    first_move=k    second_move=s
+    FOR    ${index}    IN RANGE    5
+        POST On Session    web    /move    data=${move}
+    END
+    ${response}=    GET On Session    web    /
+    Should Contain    ${response.text}    Ensimmäinen pelaaja voitti!
+    Should Contain    ${response.text}    Kierroksia: 5
+    Should Not Contain    ${response.text}    Pelaa kierros
+
+
 *** Keywords ***
 Start Web Application
     Create Session    web    ${BASE_URL}

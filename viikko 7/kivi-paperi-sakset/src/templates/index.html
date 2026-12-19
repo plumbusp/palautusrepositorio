@@ -27,6 +27,10 @@
                 <p>Tasapelit: {{ game['tuomari'].tasapelit }}</p>
                 <p>Kierroksia: {{ game['rounds'] }}</p>
 
+                {% if game['winner'] %}
+                    <p class="winner">{{ game['winner'] }} Peli päättyi.</p>
+                {% endif %}
+
                 {% if game['computer_move'] %}
                     <p>
                         {% if game['mode'] == 'kaksinpeli' %}

@@ -36,7 +36,8 @@ uv run robot .\tests\
 
 The suite tests both the command-line application and the Flask web interface.
 The web tests start the app on port 5001 and verify the Rock, Paper, and
-Scissors controls and score updates.
+Scissors controls, score updates, and that a game ends when either player
+reaches five wins.
 
 Open `results/report.html` in a browser to view the test report. Robot output,
 including `results/`, is generated locally and should not be committed.

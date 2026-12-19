@@ -52,6 +52,11 @@ button.secondary {
     color: #b91c1c;
 }
 
+.winner {
+    color: #166534;
+    font-weight: bold;
+}
+
 fieldset {
     border: 0;
     padding: 0;
