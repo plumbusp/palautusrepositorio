@@ -7,18 +7,6 @@ uv sync
 uv run python src/index.py
 ```
 
-## Web interface
-
-Start the Flask web interface on port 5001:
-
-```bash
-uv run python src/app.py
-```
-
-Open <http://127.0.0.1:5001>. The interface is plain HTML and CSS and does
-not use JavaScript. It supports two-player games and both built-in AI modes.
-Port 5001 avoids port 5000, which is reserved on macOS.
-
 ## Robot Framework tests
 
 Robot Framework test suites live in `tests/robot/`.
@@ -37,13 +25,6 @@ Application starts
     ...    cwd=${CURDIR}${/}..${/}..
     ...    stdin=q
     Should Be Equal As Integers    ${result.rc}    0
-```
-
-Install dependencies and run all Robot Framework tests:
-
-```bash
-uv sync
-uv run robot --outputdir results tests/robot
 ```
 
 Open `results/report.html` in a browser to view the test report. Robot output,

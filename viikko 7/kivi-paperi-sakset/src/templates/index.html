@@ -46,26 +46,41 @@
             {% if not game['finished'] %}
                 <form method="post" action="{{ url_for('move') }}" class="card">
                     {% if game['mode'] == 'kaksinpeli' %}
-                        <label for="first_move">Ensimmäisen pelaajan siirto</label>
-                        <select id="first_move" name="first_move" required>
-                            <option value="k">Kivi</option>
-                            <option value="p">Paperi</option>
-                            <option value="s">Sakset</option>
-                        </select>
+                        <fieldset>
+                            <legend>Ensimmäisen pelaajan siirto</legend>
+                            <div class="move-buttons">
+                                <input type="radio" id="first-k" name="first_move" value="k" required>
+                                <label for="first-k">Rock</label>
+                                <input type="radio" id="first-p" name="first_move" value="p" required>
+                                <label for="first-p">Paper</label>
+                                <input type="radio" id="first-s" name="first_move" value="s" required>
+                                <label for="first-s">Scissors</label>
+                            </div>
+                        </fieldset>
 
-                        <label for="second_move">Toisen pelaajan siirto</label>
-                        <select id="second_move" name="second_move" required>
-                            <option value="k">Kivi</option>
-                            <option value="p">Paperi</option>
-                            <option value="s">Sakset</option>
-                        </select>
+                        <fieldset>
+                            <legend>Toisen pelaajan siirto</legend>
+                            <div class="move-buttons">
+                                <input type="radio" id="second-k" name="second_move" value="k" required>
+                                <label for="second-k">Rock</label>
+                                <input type="radio" id="second-p" name="second_move" value="p" required>
+                                <label for="second-p">Paper</label>
+                                <input type="radio" id="second-s" name="second_move" value="s" required>
+                                <label for="second-s">Scissors</label>
+                            </div>
+                        </fieldset>
                     {% else %}
-                        <label for="first_move">Valitse siirtosi</label>
-                        <select id="first_move" name="first_move" required>
-                            <option value="k">Kivi</option>
-                            <option value="p">Paperi</option>
-                            <option value="s">Sakset</option>
-                        </select>
+                        <fieldset>
+                            <legend>Valitse siirtosi</legend>
+                            <div class="move-buttons">
+                                <input type="radio" id="first-k" name="first_move" value="k" required>
+                                <label for="first-k">Rock</label>
+                                <input type="radio" id="first-p" name="first_move" value="p" required>
+                                <label for="first-p">Paper</label>
+                                <input type="radio" id="first-s" name="first_move" value="s" required>
+                                <label for="first-s">Scissors</label>
+                            </div>
+                        </fieldset>
                     {% endif %}
                     <button type="submit">Pelaa kierros</button>
                 </form>
