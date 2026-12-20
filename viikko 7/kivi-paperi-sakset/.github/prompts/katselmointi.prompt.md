@@ -1,8 +1,6 @@
 ---
-description: Review the whole kivi-paperi-sakset project
----
-Made with Sonnet 5.5 Medium 
-Reviewed manually 
+name: katselmointi
+description: Review the whole kivi-paperi-sakset project. Made with Sonnet 5.5 Medium. Reviewed manually 
 ---
 
 Review the whole project. Write the report in simple language.
@@ -13,6 +11,7 @@ Review the whole project. Write the report in simple language.
 - First make a list of ALL source code files and ALL test files in the project. Then read every file on the list, one by one.
 - Do the review yourself. Do not give it to a subagent.
 - Do not change any files while reviewing.
+- Each perspective is discussed in its own section, and if there is nothing to be said about a particular perspective, it is explained with reasons.
 
 ## What to review
 
