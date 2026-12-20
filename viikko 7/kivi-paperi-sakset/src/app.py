@@ -9,7 +9,6 @@ from tuomari import Tuomari
 
 MOVES = ("k", "p", "s")
 MOVE_NAMES = {"k": "Kivi", "p": "Paperi", "s": "Sakset"}
-WINNING_SCORE = 5
 
 
 def create_app(test_config=None):
@@ -80,10 +79,11 @@ def create_app(test_config=None):
         game["tuomari"].kirjaa_siirto(first_move, computer_move)
         game["computer_move"] = computer_move
         game["rounds"] += 1
-        if game["tuomari"].ekan_pisteet >= WINNING_SCORE:
+        winner = game["tuomari"].voittaja()
+        if winner == 1:
             game["finished"] = True
             game["winner"] = "Ensimmäinen pelaaja voitti!"
-        elif game["tuomari"].tokan_pisteet >= WINNING_SCORE:
+        elif winner == 2:
             game["finished"] = True
             game["winner"] = (
                 "Toinen pelaaja voitti!"

@@ -49,6 +49,28 @@ Game Ends When A Player Wins Five Rounds
     Should Contain    ${response.text}    Kierroksia: 5
     Should Not Contain    ${response.text}    Pelaa kierros
 
+Invalid Move Ends A Two Player Game
+    ${data}=    Create Dictionary    mode=kaksinpeli
+    POST On Session    web    /new    data=${data}
+    ${move}=    Create Dictionary    first_move=k    second_move=x
+    POST On Session    web    /move    data=${move}
+    ${response}=    GET On Session    web    /
+    Should Contain    ${response.text}    Virheellinen siirto. Peli päättyi.
+    Should Contain    ${response.text}    Kierroksia: 0
+    Should Not Contain    ${response.text}    Pelaa kierros
+
+Move Submitted After Win Is Ignored
+    ${data}=    Create Dictionary    mode=kaksinpeli
+    POST On Session    web    /new    data=${data}
+    ${move}=    Create Dictionary    first_move=k    second_move=s
+    FOR    ${index}    IN RANGE    5
+        POST On Session    web    /move    data=${move}
+    END
+    POST On Session    web    /move    data=${move}
+    ${response}=    GET On Session    web    /
+    Should Contain    ${response.text}    Kierroksia: 5
+    Should Not Contain    ${response.text}    Kierroksia: 6
+
 
 *** Keywords ***
 Start Web Application

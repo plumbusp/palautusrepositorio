@@ -1,4 +1,8 @@
 
+# Pelaaja tarvitsee viisi voittoa päättääkseen pelin.
+WINNING_SCORE = 5
+
+
 # Luokka pitää kirjaa ensimmäisen ja toisen pelaajan pisteistä sekä tasapelien määrästä.
 class Tuomari:
     def __init__(self):
@@ -34,3 +38,10 @@ class Tuomari:
             return True
 
         return False
+
+    def voittaja(self):
+        if self.ekan_pisteet >= WINNING_SCORE:
+            return 1
+        if self.tokan_pisteet >= WINNING_SCORE:
+            return 2
+        return None

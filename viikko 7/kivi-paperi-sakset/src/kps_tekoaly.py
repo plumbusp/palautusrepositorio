@@ -20,6 +20,9 @@ class KPSTekoaly:
             tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
             print(tuomari)
 
+            if tuomari.voittaja() is not None:
+                break
+
             ekan_siirto = input("Ensimmäisen pelaajan siirto: ")
             tokan_siirto = self.tekoaly.anna_siirto()
 

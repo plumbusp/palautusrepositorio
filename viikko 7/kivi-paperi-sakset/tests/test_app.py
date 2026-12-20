@@ -50,6 +50,28 @@ def test_ai_round_uses_existing_ai_and_score_logic(client):
 
 
 @pytest.mark.parametrize(
+    ("first_move", "second_move"),
+    [
+        ("x", "k"),
+        ("k", "x"),
+    ],
+)
+def test_invalid_move_ends_two_player_game(client, first_move, second_move):
+    client.post("/new", data={"mode": "kaksinpeli"})
+    response = client.post(
+        "/move",
+        data={"first_move": first_move, "second_move": second_move},
+        follow_redirects=True,
+    )
+
+    page = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert "Virheellinen siirto. Peli päättyi." in page
+    assert "Kierroksia: 0" in page
+    assert "Pelaa kierros" not in page
+
+
+@pytest.mark.parametrize(
     ("first_move", "second_move", "winner"),
     [
         ("k", "s", "Ensimmäinen pelaaja voitti!"),
@@ -77,4 +99,6 @@ def test_game_ends_when_either_player_reaches_five_wins(
         data={"first_move": first_move, "second_move": second_move},
         follow_redirects=True,
     )
-    assert "Kierroksia: 5" in response.get_data(as_text=True)
+    page = response.get_data(as_text=True)
+    assert "Kierroksia: 5" in page
+    assert "Pelaa kierros" not in page
