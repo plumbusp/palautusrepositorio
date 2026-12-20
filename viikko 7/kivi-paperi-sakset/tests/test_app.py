@@ -72,17 +72,25 @@ def test_invalid_move_ends_two_player_game(client, first_move, second_move):
 
 
 @pytest.mark.parametrize(
-    ("first_move", "second_move", "winner"),
+    ("moves", "score", "winner"),
     [
-        ("k", "s", "Ensimmäinen pelaaja voitti!"),
-        ("k", "p", "Toinen pelaaja voitti!"),
+        (
+            [("k", "s"), ("k", "p"), ("k", "s"), ("k", "s")],
+            "3</strong> - <strong>1",
+            "Ensimmäinen pelaaja voitti!",
+        ),
+        (
+            [("k", "p"), ("k", "s"), ("k", "p"), ("k", "p")],
+            "1</strong> - <strong>3",
+            "Toinen pelaaja voitti!",
+        ),
     ],
 )
-def test_game_ends_when_either_player_reaches_five_wins(
-    client, first_move, second_move, winner
+def test_game_ends_after_three_wins_and_two_consecutive_wins(
+    client, moves, score, winner
 ):
     client.post("/new", data={"mode": "kaksinpeli"})
-    for _ in range(5):
+    for first_move, second_move in moves:
         response = client.post(
             "/move",
             data={"first_move": first_move, "second_move": second_move},
@@ -91,14 +99,51 @@ def test_game_ends_when_either_player_reaches_five_wins(
 
     page = response.get_data(as_text=True)
     assert winner in page
-    assert "Kierroksia: 5" in page
+    assert score in page
+    assert "Kierroksia: 4" in page
     assert "Pelaa kierros" not in page
 
     response = client.post(
         "/move",
-        data={"first_move": first_move, "second_move": second_move},
+        data={"first_move": "k", "second_move": "s"},
         follow_redirects=True,
     )
     page = response.get_data(as_text=True)
+    assert "Kierroksia: 4" in page
+    assert "Pelaa kierros" not in page
+
+
+def test_game_continues_after_three_wins_without_two_consecutive_wins(client):
+    client.post("/new", data={"mode": "kaksinpeli"})
+    moves = [
+        ("k", "s"),
+        ("k", "p"),
+        ("k", "s"),
+        ("k", "p"),
+        ("k", "s"),
+    ]
+    for first_move, second_move in moves:
+        response = client.post(
+            "/move",
+            data={"first_move": first_move, "second_move": second_move},
+            follow_redirects=True,
+        )
+
+    page = response.get_data(as_text=True)
+    assert "3</strong> - <strong>2" in page
     assert "Kierroksia: 5" in page
+    assert "Pelaa kierros" in page
+    assert "voitti!" not in page
+
+    for first_move, second_move in [("k", "p"), ("k", "s"), ("k", "s")]:
+        response = client.post(
+            "/move",
+            data={"first_move": first_move, "second_move": second_move},
+            follow_redirects=True,
+        )
+
+    page = response.get_data(as_text=True)
+    assert "5</strong> - <strong>3" in page
+    assert "Ensimmäinen pelaaja voitti!" in page
+    assert "Kierroksia: 8" in page
     assert "Pelaa kierros" not in page

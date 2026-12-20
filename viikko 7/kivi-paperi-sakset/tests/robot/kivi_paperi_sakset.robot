@@ -33,32 +33,41 @@ Invalid Game Mode Terminates The Application
     Should Contain    ${result.stdout}    Valitse pelataanko
     Should Not Contain    ${result.stdout}    Ensimmäisen pelaajan siirto
 
-Player Versus Player Game Ends When First Player Wins Five Rounds
-    ${input}=    Set Variable    a\nk\ns\nk\ns\nk\ns\nk\ns\nk\ns\nq\n
+Player Versus Player Game Ends After First Player Gets Three Wins And Two In A Row
+    ${input}=    Set Variable    a\nk\ns\nk\np\nk\ns\nk\ns\nq\n
     ${result}=    Run Process    uv    run    python    ${APP}
     ...    cwd=${PROJECT_ROOT}
     ...    stdin=${input}
     Should Be Equal As Integers    ${result.rc}    0
-    Should Contain    ${result.stdout}    Pelitilanne: 5 - 0
+    Should Contain    ${result.stdout}    Pelitilanne: 3 - 1
     Should Contain    ${result.stdout}    Kiitos!
-    Should Not Contain    ${result.stdout}    Pelitilanne: 6 - 0
+    Should Not Contain    ${result.stdout}    Pelitilanne: 4 - 1
 
-Player Versus Player Game Ends When Second Player Wins Five Rounds
-    ${input}=    Set Variable    a\nk\np\nk\np\nk\np\nk\np\nk\np\nq\n
+Player Versus Player Game Ends After Second Player Gets Three Wins And Two In A Row
+    ${input}=    Set Variable    a\nk\np\nk\ns\nk\np\nk\np\nq\n
     ${result}=    Run Process    uv    run    python    ${APP}
     ...    cwd=${PROJECT_ROOT}
     ...    stdin=${input}
     Should Be Equal As Integers    ${result.rc}    0
-    Should Contain    ${result.stdout}    Pelitilanne: 0 - 5
+    Should Contain    ${result.stdout}    Pelitilanne: 1 - 3
     Should Contain    ${result.stdout}    Kiitos!
-    Should Not Contain    ${result.stdout}    Pelitilanne: 0 - 6
+    Should Not Contain    ${result.stdout}    Pelitilanne: 1 - 4
 
-Player Versus AI Game Ends At Five Wins
-    ${input}=    Set Variable    b\ns\nk\np\ns\nk\nq\n
+Player Versus Player Game Continues Until Two Wins In A Row
+    ${input}=    Set Variable    a\nk\ns\nk\np\nk\ns\nk\np\nk\ns\nk\np\nk\ns\nk\ns\nq\n
     ${result}=    Run Process    uv    run    python    ${APP}
     ...    cwd=${PROJECT_ROOT}
     ...    stdin=${input}
     Should Be Equal As Integers    ${result.rc}    0
-    Should Contain    ${result.stdout}    Pelitilanne: 5 - 0
+    Should Contain    ${result.stdout}    Pelitilanne: 3 - 2
+    Should Contain    ${result.stdout}    Pelitilanne: 5 - 3
+
+Player Versus AI Game Ends After Three Wins And Two In A Row
+    ${input}=    Set Variable    b\nk\nk\np\ns\nq\n
+    ${result}=    Run Process    uv    run    python    ${APP}
+    ...    cwd=${PROJECT_ROOT}
+    ...    stdin=${input}
+    Should Be Equal As Integers    ${result.rc}    0
+    Should Contain    ${result.stdout}    Pelitilanne: 3 - 1
     Should Contain    ${result.stdout}    Kiitos!
-    Should Not Contain    ${result.stdout}    Pelitilanne: 6 - 0
+    Should Not Contain    ${result.stdout}    Pelitilanne: 4 - 1
